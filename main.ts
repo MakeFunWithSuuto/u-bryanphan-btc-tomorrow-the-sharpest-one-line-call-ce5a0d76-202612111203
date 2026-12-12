@@ -3,9 +3,11 @@ import { dirname } from "node:path";
 
 const OUTPUT_PATH = "/output/entry.txt";
 
-// Draft 3: bearish Dec 12 UTC close; one scheduled catalyst (Friday 08:00 UTC Deribit expiry), exact level, side and close-based invalidation.
+// Draft 5: bullish Dec 13 UTC close, 160 characters. Spot reference ($47,422), one scheduled catalyst
+// (Sunday 08:00 UTC Deribit expiry settling 1,652 BTC of puts: the Dec 13 expiry's put open interest
+// from Deribit's public book), the dealer-hedge mechanism, and an exact invalidation level.
 const CALL =
-  "BTC drops to a $46,800 Dec 12 UTC close as Friday's 08:00 UTC Deribit expiry removes the options pin holding it above $47,500; wrong on a close above $48,200.";
+  "BTC closes Dec 13 UTC at $48,250, up from $47,422: Sunday's 08:00 UTC Deribit expiry settles 1,652 BTC of puts, so dealers buy back hedges; wrong below $46,500.";
 
 mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
 writeFileSync(OUTPUT_PATH, CALL, "utf8");
